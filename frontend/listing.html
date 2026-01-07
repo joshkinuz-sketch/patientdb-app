@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Patient Listing</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="table-container">
+    <h2>Patient Listing</h2>
+
+    <div class="filter">
+      <input type="date">
+      <button>Filter</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Patient Name</th>
+          <th>Age</th>
+          <th>Last BMI Status</th>
+        </tr>
+      </thead>
+      <tbody id=""patientTable></tbody>
+        </table>
+  </div>
+
+  <script src="api.js"></script>
+  <script>
+    function calculateAge(dob) {
+      const birth = new Date(dob);
+      const today = new Date();
+      let age = today.getFullYear() - birth.getFullYear();
+      const m = today.getMonth() - birth.getMonth();
+      if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) {
+        age--;
+      }
+      return age;
+    }
+
+    function getBmiStatus(bmi) {
+      if (bmi < 18.5) return "underweight";
+      if (bmi < 25) return "normal";
+      return "overweight";
+    }
+
+    function renderTable(patients) {
+      const table = document.getElementById("patientTable");
+      table.innerHTML = "";
+
+      patients.forEach(p => {
+        const lastVital = p.vitals[p.vitals.length - 1];
+        const status = getBmiStatus(lastVital.bmi);
+
+        table.innerHTML += `
+          <tr>
+            <td>${p.firstName} ${p.lastName}</td>
+            <td>${calculateAge(p.dob)}</td>
+            <td>
+              <span class="badge ${status}">
+                ${status.charAt(0).toUpperCase() + status.slice(1)}
+              </span>
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    const patients = getPatients();
+    renderTable(patients);
+
+    document.getElementById("filterBtn").addEventListener("click", () => {
+      const selectedDate = document.getElementById("filterDate").value;
+
+      if (!selectedDate) {
+        renderTable(patients);
+        return;
+      }
+
+      const filtered = patients.filter(p =>
+        p.vitals.some(v => v.date === selectedDate)
+      );
+
+      renderTable(filtered);
+    });
+  </script>
+
+</body>
+</html>
+
+

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Patient Registration</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <h2>Patient Registration</h2>
+
+    <form id=""registrationForm>
+      <div class="form-group">
+        <label>Patient ID</label>
+        <input type="text" required>
+      </div>
+
+      <div class="form-group">
+        <label>Registration Date</label>
+        <input type="date" required>
+      </div>
+
+      <div class="form-group">
+        <label>First Name</label>
+        <input type="text" required>
+      </div>
+
+      <div class="form-group">
+        <label>Last Name</label>
+        <input type="text" required>
+      </div>
+
+      <div class="form-group">
+        <label>Date of Birth</label>
+        <input type="date" required>
+      </div>
+
+      <div class="form-group">
+        <label>Gender</label>
+        <select required>
+          <option value="">Select</option>
+          <option>Male</option>
+          <option>Female</option>
+        </select>
+      </div>
+
+      <button type="submit">Save & Continue</button>
+    </form>
+  </div>
+  <script>
+  document.getElementById("registrationForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const patient = {
+      id: Date.now(),
+      firstName: e.target[2].value,
+      lastName: e.target[3].value,
+      dob: e.target[4].value,
+      vitals: []
+    };
+
+    localStorage.setItem("currentPatient", JSON.stringify(patient));
+    window.location.href = "vitals.html";
+  });
+</script>
+</body>
+</html>
+

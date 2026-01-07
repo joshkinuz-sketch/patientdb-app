@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Patient List</title>
+</head>
+<body>
+  <h1>Patients</h1>
+  <ul id="patients"></ul>
+
+  <script>
+    async function loadPatients() {
+      try {
+        const response = await fetch("http://localhost:5000/patients");
+        const patients = await response.json();
+
+        const list = document.getElementById("patients");
+        list.innerHTML = ""; // clear
+        patients.forEach(p => {
+          const li = document.createElement("li");
+          li.textContent = `${p.name} - ${p.age} years old`; // adjust fields
+          list.appendChild(li);
+        });
+      } catch (err) {
+        console.error("Error fetching patients:", err);
+      }
+    }
+
+    loadPatients();
+  </script>
+</body>
+</html>
